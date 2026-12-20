@@ -109,6 +109,19 @@ export const shapeOf = (s: PipeStateName, exitsEarly = false): Shape => {
 const PART_KEY: Record<string, keyof Shape> = {flights: 'flightsW', partner: 'partnerW', outlet: 'outletDir', level: 'level', contents: 'contents',
   exits: 'exits', box: 'box', valve: 'valve', ledger: 'ledger', ledger_gone: 'ledgerGone', ownership: 'ownership', locks: 'locks', thread: 'thread',
   door: 'door', dial: 'dial', cards: 'cards', grey: 'grey', gauge: 'gauge'};
+/** The element each state-table key draws, under the planner's element ids (MONEY_PIPE_ELEMENTS): a `land:<element>`
+ *  sync times every key the element draws (land:box the box, its contents and its greying; land:card the copies'
+ *  cards; land:counter the copies). PART_KEY's names still time their one key. diagram_geometry.PIPE_KEY_EL mirrors it. */
+export const KEY_EL: Record<keyof Shape, string> = {built: 'card', flightsW: 'flights', partnerW: 'partner', outletDir: 'outlet', level: 'reservoir',
+  contents: 'box', exits: 'exits', box: 'box', valve: 'valve', divert: 'valve', ledger: 'ledger', ledgerGone: 'ledger', ownership: 'ownership',
+  locks: 'thread', thread: 'thread', door: 'door', dial: 'dial', cards: 'card', copies: 'counter', grey: 'box', gauge: 'gauge'};
+/** The keys a `land` sync targeted at `name` times: its PART_KEY key, or every key its element draws. */
+export const landKeys = (name: string): Array<keyof Shape> => {
+  const out = new Set<keyof Shape>();
+  if (PART_KEY[name]) out.add(PART_KEY[name]);
+  for (const [k, el] of Object.entries(KEY_EL)) if (el === name) out.add(k as keyof Shape);
+  return [...out];
+};
 
 /** Where each change sits in the morph (0 = first .. 1 = last): the order the eye should follow. */
 const ORDER: Record<keyof Shape, number> = {built: 0, flightsW: 0.05, partnerW: 0.15, outletDir: 0.35, level: 0.5, contents: 0.15, exits: 0.1,
@@ -270,12 +283,16 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const lead = Math.round(mDur * (firstOff + MORPH_W * MORPH_LAND));
   const onCut = !build && landAt !== undefined && landAt + SYNC_LAG < lead;
   const m0 = build ? arrive(4, arr) : landAt !== undefined ? Math.max(0, landAt + SYNC_LAG - lead) : Math.max(Math.round(0.45 * fps), arr + 6);
-  // a part landed on its own word (`land` targeted at the part's name) lands on it
+  // a part landed on its own word (`land` targeted at the part's name: a PART_KEY name or the planner's element id,
+  // landKeys) lands on it; a key two names time lands on the earlier word
   const ownLand: Partial<Record<keyof Shape, number>> = {};
   if (!build) {
-    for (const [part, key] of Object.entries(PART_KEY)) {
+    const names = new Set([...Object.keys(PART_KEY), ...Object.values(KEY_EL)]);
+    for (const part of names) {
       const w = sync.targetFrame('land', part);
-      if (w !== undefined && changed.includes(key)) ownLand[key] = Math.max(0, w + SYNC_LAG - Math.round(mDur * MORPH_W * MORPH_LAND));
+      if (w === undefined) continue;
+      const at = Math.max(0, w + SYNC_LAG - Math.round(mDur * MORPH_W * MORPH_LAND));
+      for (const key of landKeys(part)) if (changed.includes(key) && (ownLand[key] === undefined || at < ownLand[key]!)) ownLand[key] = at;
     }
   }
   const startOf = (key: keyof Shape) => ownLand[key] ?? m0 + (onCut ? 0 : Math.round(mDur * offOf(key)));
@@ -560,7 +577,6 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       <Chevron c={c} x={(G.card.x + 92 + G.note.x - 100) / 2} y={G.card.y} angle={0} dir={1} o={step(0.15) * Math.min(pipeTo('card', 'card'), sv('partner'))} id="card" />
       <Chevron c={c} x={tank.x - 22} y={G.note.y} angle={0} dir={1} o={step(0.3) * (sh.partnerW > 0.1 ? 1 : 0) * pipeTo('partner', 'partner')} id="partner" />
       <Chevron c={c} x={1310} y={330} angle={0} dir={1} o={step(0.55) * pipeTo('seal', 'seal')} id="seal" />
-      <Chevron c={c} x={1300} y={470} angle={0} dir={c.dirAt(frame)} o={step(0.6) * pipeTo('outlet', 'seal')} id="outlet" size={24} />
 
       {/* ---- the member card (the swipe) */}
       <g transform={`translate(${swipeX} 0)`} opacity={node(0) * sv('card')} {...(main ? slot('card') : {})} data-part="card">
@@ -636,14 +652,20 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
           o={1 - sh.copies} />
       </g>
       <Lbl c={c} x={1290} y={302} t={c.L('cash')} size={24} o={node(0.6) * pipeTo('seal', 'seal')} />
-      <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65) * pipeTo('outlet', 'seal')} col={c.accent === 'outlet' ? C.accent : C.dim} />
+      {/* the outlet (the planner's `outlet`): its direction chevron and its name, not the pipe */}
+      <g data-part="outlet" data-accent={c.accent === 'outlet' ? '1' : undefined}>
+        <Chevron c={c} x={1300} y={470} angle={0} dir={c.dirAt(frame)} o={step(0.6) * pipeTo('outlet', 'seal')} id="outlet" size={24} />
+        <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65) * pipeTo('outlet', 'seal')} col={c.accent === 'outlet' ? C.accent : C.dim} />
+      </g>
 
-      {/* ---- the four exits (fears), locked from S5 */}
-      {G.exits.map((e, i) => (
-        <Exit key={i} c={c} x={e.x} y={e.y} id={`exit:${i}`} t={c.L(`exit:${i}`)} o={sh.exits * sv(`exit:${i}`)} lock={sh.locks}
-          wire={`M${e.x} ${e.y + 36} Q${e.x} ${G.tank.y - 4} ${Math.min(G.tank.x + G.tank.w - 20, Math.max(G.tank.x + 20, e.x))} ${G.tank.y - 4}`}
-          thread={i === 2 ? sh.thread : 0} />
-      ))}
+      {/* ---- the four exits (fears), locked from S5 (the planner's `exits`: all four; exit:i one) */}
+      <g data-part="exits">
+        {G.exits.map((e, i) => (
+          <Exit key={i} c={c} x={e.x} y={e.y} id={`exit:${i}`} t={c.L(`exit:${i}`)} o={sh.exits * sv(`exit:${i}`)} lock={sh.locks}
+            wire={`M${e.x} ${e.y + 36} Q${e.x} ${G.tank.y - 4} ${Math.min(G.tank.x + G.tank.w - 20, Math.max(G.tank.x + 20, e.x))} ${G.tank.y - 4}`}
+            thread={i === 2 ? sh.thread : 0} />
+        ))}
+      </g>
 
       {/* lit elements flash in the accent as they are named (reveal syncs) */}
       {(['box', 'valve', 'ledger', 'gauge', 'dial', 'card'] as const).map((id) => {

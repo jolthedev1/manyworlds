@@ -35,6 +35,13 @@ def test_the_pipe_mirror_matches_the_tsx():
     assert "valve: 0, divert: 0.25, ledger: 0.1" in TSX and "door: 0.45" in TSX and "ownership: 0.55" in TSX
     for k, (x, y, z) in G.PIPE_FOCI.items():
         assert f"{k}: [{x}, {y}, {z}]" in TSX, k
+    # land:<element>: the planner's element ids time every key their element draws, the earlier word winning
+    for k, el in G.PIPE_KEY_EL.items():
+        assert f"{k}: '{el}'" in TSX, k
+    for part, k in G.PIPE_PART_KEY.items():
+        assert f"{part}: '{k}'" in TSX, part
+    assert "if (changed.includes(key) && (ownLand[key] === undefined || at < ownLand[key]!)) ownLand[key] = at;" in TSX
+    assert "const at = Math.max(0, w + SYNC_LAG - Math.round(mDur * MORPH_W * MORPH_LAND));" in TSX
 
 
 def _scene():

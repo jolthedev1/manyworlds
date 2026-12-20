@@ -670,6 +670,15 @@ PIPE_KEY_EL = {"flightsW": "flights", "partnerW": "partner", "outletDir": "outle
                "contents": "box", "exits": "exits", "box": "box", "valve": "valve", "divert": "valve", "ledger": "ledger",
                "ledgerGone": "ledger", "ownership": "ownership", "locks": "thread", "thread": "thread", "door": "door",
                "dial": "dial", "cards": "card", "copies": "counter", "grey": "box", "gauge": "gauge", "built": "card"}
+
+
+def pipe_land_keys(name: str) -> list[str]:
+    """The state-table keys a `land:<name>` sync times (MoneyPipe.tsx landKeys): its PIPE_PART_KEY key, or every key
+    the element of that planner id draws (PIPE_KEY_EL: land:box the box, its contents and its greying)."""
+    out = [PIPE_PART_KEY[name]] if name in PIPE_PART_KEY else []
+    return out + [k for k, el in PIPE_KEY_EL.items() if el == name and k not in out]
+
+
 PIPE_FOCI = {"all": [960, 470, 1], "machine": [941, 352, 1.02], "inlets": [600, 420, 1.4], "card": [330, 420, 1.9],
              "reservoir": [960, 410, 1.6], "exits": [960, 340, 1.55], "box": [980, 650, 1.55], "valve": [760, 520, 1.55],
              "ledger": [1420, 660, 1.6], "dial": [1340, 470, 1.35], "seal": [1500, 420, 1.55], "gauge": [960, 400, 1.75]}
@@ -759,12 +768,14 @@ def pipe_timing(props: dict, sync: list[dict], dur: int, arr: int = 0, fps: int 
     else:
         m0 = max(round(0.45 * fps), arr + 6)
     own, own_at = {}, {}
-    if not build:  # a part landed on its own word (`land` targeted at the part's name) lands on it
+    if not build:  # a part landed on its own word (`land` targeted at a PART_KEY name or an element id) lands on it
         for s in sync:
-            k = PIPE_PART_KEY.get(str(s.get("target") or ""))
-            if s.get("event") == "land" and k in changed and k not in own:
-                own[k] = max(0, int(s["frame"]) + PIPE_SYNC_LAG - round(mdur * MORPH_W * MORPH_LAND))
-                own_at[k] = int(s["frame"])
+            if s.get("event") != "land" or s.get("target") in (None, ""):
+                continue
+            at = max(0, int(s["frame"]) + PIPE_SYNC_LAG - round(mdur * MORPH_W * MORPH_LAND))
+            for k in pipe_land_keys(str(s["target"])):
+                if k in changed and (k not in own or at < own[k]):  # a key two names time lands on the earlier word
+                    own[k], own_at[k] = at, int(s["frame"])
     starts = {k: own.get(k, m0 + (0 if on_cut else round(mdur * off[k]))) for k in to}
     focus1 = props.get("focus") or PIPE_STATE_FOCUS.get(state, "all")
     focus0 = props.get("from_focus") or (PIPE_STATE_FOCUS.get(props["from_state"], "all") if props.get("from_state") else focus1)

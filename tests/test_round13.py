@@ -314,6 +314,30 @@ def test_pipe_drifts_leave_no_part_hanging_or_under_the_chrome(tmp_path):
     assert [p["part"] for p in g["parts"] if p.get("lit")] == ["box"]          # u049's accent
     parts, _f, _gone, lit = probe_scene(g)
     assert lit == {"box"} and any(p.kind == "flow" for p in parts.values())
+    # the planner's element ids are parts too: the outlet (chevron and name, not the pipe) and the four exits together
+    names = {p["part"] for p in g["parts"]}
+    assert "outlet" in names and ("exits" in names) == any(n.startswith("exit:") for n in names), names
+
+
+def test_a_land_on_an_element_id_times_every_key_it_draws():
+    """graphics-designer r11 targets the pipe's `land` syncs at the planner's element ids (outlet, exits, box, valve,
+    ledger, ownership, thread, door, dial, card, counter, gauge): each times every key its element draws (land:card
+    was dropped: PART_KEY knew only `cards`), and a key two names time lands on the earlier word."""
+    from studio.schemas import diagram_geometry as G
+    for el in ("outlet", "exits", "box", "valve", "ledger", "ownership", "thread", "door", "dial", "card", "counter", "gauge"):
+        assert G.pipe_land_keys(el), el
+    assert set(G.pipe_land_keys("box")) == {"box", "contents", "grey"}
+    assert set(G.pipe_land_keys("card")) == {"cards", "built"} and G.pipe_land_keys("counter") == ["copies"]
+    assert set(G.pipe_land_keys("thread")) == {"thread", "locks"} and G.pipe_land_keys("cards") == ["cards"]
+    # ep01 u062: the dial on the cut, the cards on their own word 40 frames on (the plan's 3 frames would clamp)
+    t = G.pipe_timing({"state": "S6", "from_state": "S5"}, [{"frame": 2, "event": "land"}, {"frame": 2, "event": "land", "target": "dial"},
+                                                         {"frame": 42, "event": "land", "target": "card"}], 120)
+    assert t.own["cards"] == 42 and t.starts["cards"] == 42 + G.PIPE_SYNC_LAG - round(t.mdur * G.MORPH_W * G.MORPH_LAND)
+    assert t.starts["dial"] == 0
+    # ep01 u059: thread and its locks on "tripwire"; an earlier land:locks wins for the locks
+    sy = [{"frame": 40, "event": "land", "target": "thread"}, {"frame": 30, "event": "land", "target": "locks"}]
+    t = G.pipe_timing({"state": "S5", "from_state": "S4"}, sy, 120)
+    assert t.starts["locks"] == t.starts["thread"] - 10
 
 
 def test_a_diagram_that_drops_its_parts_at_the_cut_is_flagged():
