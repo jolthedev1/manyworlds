@@ -719,7 +719,8 @@ class MoneyPipeProps(_Props):
     cam: tuple[float, float, float] | None = Field(None, description="an explicit camera [cx, cy, zoom] in diagram "
                                                    "units (the planner's bounds fit); overrides the named focus")
     from_cam: tuple[float, float, float] | None = Field(None, description="the camera the scene opens on")
-    exits: bool | None = Field(None, description="show the four exits before S3 (they are always shown from S3)")
+    exits: bool | Literal["shown"] | None = Field(None, description="show the four exits before S3 (they are always "
+                                                  "shown from S3); 'shown': already on screen when the scene opens")
     light: list[str] = Field(default_factory=list, max_length=6, description="elements that light in turn, one "
                              "per `reveal` sync (target = index)")
     hide: list[PipePart] = Field(default_factory=list, description="parts of this state's change held back (they "

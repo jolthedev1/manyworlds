@@ -264,6 +264,7 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
         assign_treatments(shots, units)      # each type card's house treatment, by its line's role
         follow_spine(inp, shots)
         name_spine_lands(inp, shots)         # each part lands on its word (diagram_layout.named_lands)
+        keep_pipe_exits(shots)               # the exits stay once shown (before the pipe's lands are named)
         name_pipe_lands(inp, shots)          # ... and each Money Pipe part
         _media_files(inp, shots)
         sp = _shotplan(inp, units, shots, final, R)
@@ -413,7 +414,8 @@ def pipe_changes(props: dict) -> list[str]:
     if st not in names or fr not in names:
         return []
     k1, k0 = names.index(st) + 1, names.index(fr) + 1
-    x1, x0 = bool(props.get("exits")), bool(props.get("exits")) and fr != st
+    x1 = bool(props.get("exits"))
+    x0 = props.get("exits") == "shown" or (x1 and fr != st)   # 'shown': on screen already (MoneyPipe exitsFrom)
     hide, rev = set(props.get("hide") or ()), set(props.get("reveal") or ())
     out = []
     for e, f in PIPE_PARTS.items():
@@ -423,6 +425,25 @@ def pipe_changes(props: dict) -> list[str]:
         if e in rev or (a != b and (b != 0 or e == "outlet")):
             out.append(e)
     return out
+
+
+def keep_pipe_exits(shots) -> int:
+    """The exits stay once on screen: a later Money Pipe scene that opens before S3 (where the state table has no
+    exits) says `exits: "shown"`, so they are drawn on the cut and never build in again. Was: ep01 u047 (S2 -> S2)
+    dropped the exits u046 had just lit and rebuilt them, and u049 (S2 -> S3) made them enter again on "vault"
+    (kit-fix3 census, join_drop). Returns how many scenes it marked."""
+    names = [f"S{i}" for i in range(1, 10)]
+    seen, n = False, 0
+    for s in shots:
+        p = s.props if isinstance(s.props, dict) else None
+        if s.component != "money_pipe" or p is None or p.get("state") not in names:
+            continue
+        fr = p.get("from_state") if p.get("from_state") in names else p["state"]
+        if seen and names.index(fr) < 2 and p.get("exits") != "shown":
+            p["exits"] = "shown"
+            n += 1
+        seen = seen or bool(p.get("exits")) or names.index(p["state"]) >= 2
+    return n
 
 
 def name_pipe_lands(inp: Inputs, shots, fps: int = 30) -> int:
@@ -448,6 +469,7 @@ def name_pipe_lands(inp: Inputs, shots, fps: int = 30) -> int:
         have = {y.get("target") for y in s.syncs if y["event"] == "land" and y.get("target")}
         state = next((y for y in s.syncs if y["event"] == "land" and not y.get("target")), None)
         ripple = 0
+        taken = [round(float(y["t"]) * fps) for y in s.syncs if y["event"] == "land" and y.get("target")]
         for e in parts:
             if e in have:
                 continue
@@ -455,12 +477,20 @@ def name_pipe_lands(inp: Inputs, shots, fps: int = 30) -> int:
             inside = [h for h in hits if -L.CUT_GRACE_S * fps <= h < n]
             if inside:
                 t = s.start + max(0, inside[0]) / fps
-            elif any(-3 * fps <= h < 0 for h in hits):
-                t = s.start
-            elif state is not None:
-                t, ripple = float(state["t"]) + ripple / fps, ripple + L.RIPPLE_F
             else:
-                continue
+                if any(-3 * fps <= h < 0 for h in hits):
+                    t = s.start
+                elif state is not None:
+                    t, ripple = float(state["t"]) + ripple / fps, ripple + L.RIPPLE_F
+                else:
+                    continue
+                # an unnamed part keeps RIPPLE_F frames from every land already placed, in whole frames: ep01
+                # u059's door ripple sat 0.007 s after the thread's word land, the same frame (kit-fix3 census)
+                f = round(t * fps)
+                while any(abs(f - g) < L.RIPPLE_F for g in taken) and f + L.RIPPLE_F < f0 + n:
+                    f = max(g for g in taken if abs(f - g) < L.RIPPLE_F) + L.RIPPLE_F
+                t = f / fps
+            taken.append(round(t * fps))
             s.syncs.append({"event": "land", "target": e, "t": round(t, 3)})
             added += 1
     return added

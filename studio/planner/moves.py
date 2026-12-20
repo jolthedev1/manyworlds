@@ -1279,7 +1279,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             continue
         role = _clip(re.sub(re.escape(e.name), "", a.meta.get("shows") or "").replace("portrait", "").strip(" ,·-") or
                      u.intent.labels.get("role:" + e.name, ""), 38)
-        props = {"src": a.id, "name": e.name, "position": "left", "treatment": "bw"}
+        # centred: alone on the stage a portrait set left leaves the right half empty (ep01 u001, kit-fix3 census)
+        props = {"src": a.id, "name": e.name, "position": "center", "treatment": "bw"}
         if role:
             props["role"] = role
         out.append(Cand("", "", "graphic", "portrait_frame", props, f"photo:{a.id}", [], 0.84,
